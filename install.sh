@@ -22,7 +22,8 @@ cd "$INSTALL_DIR"
 mkdir -p windows
 available=$(df -Pk windows | awk 'END {print $4}')
 if (( available < 32 * 1024 * 1024 )); then
-  fail 'В каталоге установки меньше 32 ГБ свободного места. Укажите INSTALL_DIR на другом диске.'
+  printf 'Предупреждение: свободно %s ГиБ из рекомендованных 32 ГиБ.\n' "$((available / 1024 / 1024))" >&2
+  printf 'Продолжаем: Dockur самостоятельно проверит необходимое место. При ошибке освободите место или выберите другой INSTALL_DIR.\n' >&2
 fi
 
 if [[ ! -e .env ]]; then
